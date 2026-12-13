@@ -5,7 +5,13 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -45,6 +51,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-date-kit,
       cl-json-kit,
       cl-prolog-kit,
@@ -82,13 +89,13 @@
       ];
 
       docs.root = ./docs;
+      docs.orgsite = orgsite;
       treefmt.evalModule = treefmt-nix.lib.evalModule;
 
       devShellPackages =
         ctx:
         [
           self.formatter.${ctx.system}
-          ctx.pkgs.python3Packages.mkdocs-material
           cl-weave.packages.${ctx.system}.default
         ]
         ++
