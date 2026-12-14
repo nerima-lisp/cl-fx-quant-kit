@@ -21,7 +21,7 @@ The implementation uses =cl-date-kit= for timestamp conversion, =cl-json-kit= fo
 Load the ASDF system and call the package-qualified public API:
 
 #+begin_src lisp
-(asdf:load-system "fx-quant-kit")
+(asdf:load-system "cl-fx-quant-kit")
 
 (fx-quant-kit:mean #(1d0 2d0 3d0))
 (fx-quant-kit:black-scholes-price 100d0 100d0 1d0 0.2d0 0.03d0)

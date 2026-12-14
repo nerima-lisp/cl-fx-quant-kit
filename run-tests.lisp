@@ -6,7 +6,7 @@
    `(:source-registry (:directory ,root) :inherit-configuration))
   (handler-case
       (progn
-        (asdf:test-system "fx-quant-kit")
+        (asdf:test-system "cl-fx-quant-kit")
         (format t "~&Loaded and tested fx-quant-kit source from ~A~%" root))
     (error (condition)
       (format *error-output* "~&fx-quant-kit tests failed: ~A~%" condition)

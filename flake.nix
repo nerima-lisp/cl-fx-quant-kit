@@ -16,7 +16,7 @@
     };
 
     cl-date-kit = {
-      url = "github:nerima-lisp/cl-date-kit/v1.0.0";
+      url = "github:nerima-lisp/cl-date-kit/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -31,7 +31,7 @@
     };
 
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.3.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -62,20 +62,21 @@
     let
       systems = [
         "x86_64-linux"
+        "aarch64-darwin"
       ];
     in
     cl-nix-forge.lib.${builtins.head systems}.mkPackageFlake {
       inherit self systems nixpkgs;
 
-      pname = "fx-quant-kit";
-      asd = ./fx-quant-kit.asd;
+      pname = "cl-fx-quant-kit";
+      asd = ./cl-fx-quant-kit.asd;
       root = ./.;
 
       meta = {
         description = "Pure quantitative finance and FX primitives for Common Lisp";
         homepage = "https://github.com/nerima-lisp/cl-fx-quant-kit";
         license = nixpkgs.lib.licenses.mit;
-        platforms = [ "x86_64-linux" ];
+        platforms = systems;
       };
 
       lispDependencies = ctx: [
@@ -106,7 +107,7 @@
         packages.coverage = ctx.cl.mkCoverageReport {
           drv = ctx.package.enableCheck;
           name = "fx-quant-kit-coverage";
-          systems = [ "fx-quant-kit" ];
+          systems = [ "cl-fx-quant-kit" ];
           timeoutSeconds = 600;
           killAfterSeconds = 30;
         };

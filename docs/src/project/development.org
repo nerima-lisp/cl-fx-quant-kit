@@ -1,6 +1,6 @@
 #+TITLE: Development
 * Repository layout
-The ASDF system is =fx-quant-kit.asd=. Runtime source is in =src/=, tests are in =t/=, the root scripts run the test and coverage checks, and the documentation source is in =docs/src/=.
+The ASDF system is =cl-fx-quant-kit.asd=. Runtime source is in =src/=, tests are in =t/=, the root scripts run the test and coverage checks, and the documentation source is in =docs/src/=.
 
 The documentation follows the repository-wide structure: root pages contain orientation, while =guide/=, =reference/=, and =project/= contain the detailed material. Keep API entries aligned with the exports in =src/package.lisp=.
 
@@ -35,7 +35,7 @@ Keep calculations pure and make domain conventions visible in the function signa
 Run =sbcl --script benchmarks/performance.lisp= from the repository root to measure representative analytics and simulation hot paths. The benchmark reports elapsed time, allocated bytes, and a deterministic result digest for each workload. Compare the digests when changing an implementation so an allocation or loop optimization does not silently change numerical results.
 
 * Release
-Use the =:version= value in =fx-quant-kit.asd= as the release version. Before creating a release tag, run the canonical test command, =nix flake check --print-build-logs=, and =git diff --check=. Create an annotated tag whose name matches the ASDF version with a =v= prefix, for example:
+Use the =:version= value in =cl-fx-quant-kit.asd= as the release version. Before creating a release tag, run the canonical test command, =nix flake check --print-build-logs=, and =git diff --check=. Create an annotated tag whose name matches the ASDF version with a =v= prefix, for example:
 
 #+begin_src sh
 git tag -a v0.5.1 -m "Release v0.5.1"

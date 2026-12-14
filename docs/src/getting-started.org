@@ -1,11 +1,11 @@
 #+TITLE: Getting Started
-=fx-quant-kit= is distributed as an ASDF system. Load it in a Common Lisp image, construct plain values, and call the calculation functions directly.
+=cl-fx-quant-kit= is distributed as an ASDF system. Load it in a Common Lisp image, construct plain values, and call the calculation functions directly.
 
 * Load the system
 With the repository available to ASDF:
 
 #+begin_src lisp
-(asdf:load-system :fx-quant-kit)
+(asdf:load-system :cl-fx-quant-kit)
 #+end_src
 
 The runtime dependencies are =cl-date-kit=, =cl-json-kit=, and =cl-prolog-kit=. They provide time values, JSON conversion, and the small rule engine used by risk decisions; the library itself performs no network or file I/O.

@@ -9,7 +9,7 @@
 (asdf:initialize-source-registry
  `(:source-registry (:directory ,(namestring cl-user::*benchmark-root*))
                     :inherit-configuration))
-(asdf:load-system "fx-quant-kit")
+(asdf:load-system "cl-fx-quant-kit")
 
 (in-package #:fx-quant-kit)
 

@@ -53,7 +53,7 @@ calculation functions remain in the measured source set."
     ;; Resolve the system definition before installing the scoped compiler
     ;; hook.  The project itself is loaded only after the hook is active, so
     ;; top-level executable forms are measured together with their functions.
-    (let ((project-system (asdf:find-system "fx-quant-kit")))
+    (let ((project-system (asdf:find-system "cl-fx-quant-kit")))
       ;; Only source files belonging to this system are instrumented.  A
       ;; global proclamation would also recompile dependencies and can make
       ;; package initialization order observable in their source files.
@@ -75,8 +75,8 @@ calculation functions remain in the measured source set."
              ;; cannot overwrite one another in a flattened cache.
              ;; Load the project under the scoped hook, then force-load its
              ;; test system so the current sources are used.
-             (asdf:load-system "fx-quant-kit" :force t)
-             (asdf:load-system "fx-quant-kit/test" :force t)
+             (asdf:load-system "cl-fx-quant-kit" :force t)
+             (asdf:load-system "cl-fx-quant-kit/test" :force t)
              (let ((passed
                      (uiop:symbol-call
                       :fx-quant-kit/test

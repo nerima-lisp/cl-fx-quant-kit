@@ -1,6 +1,6 @@
 (in-package #:asdf-user)
 
-(defsystem "fx-quant-kit"
+(defsystem "cl-fx-quant-kit"
   :description "A pure quantitative finance toolkit for Common Lisp."
   :long-description "Pure numerical, market-data, FX, pricing, indicator, simulation, risk, time, and JSON primitives with deterministic contracts."
   :author "fx-quant-kit contributors"
@@ -46,9 +46,9 @@
                (:file "rules")
                (:file "cps")
                (:file "cps-macros"))
-  :in-order-to ((test-op (test-op "fx-quant-kit/test"))))
+  :in-order-to ((test-op (test-op "cl-fx-quant-kit/test"))))
 
-(defsystem "fx-quant-kit/test"
+(defsystem "cl-fx-quant-kit/test"
   :description "Tests for fx-quant-kit."
   :long-description "Deterministic contract and numerical tests for fx-quant-kit."
   :author "fx-quant-kit contributors"
@@ -58,7 +58,7 @@
   :bug-tracker "https://github.com/nerima-lisp/cl-fx-quant-kit/issues"
   :source-control (:git "https://github.com/nerima-lisp/cl-fx-quant-kit.git")
   :license "MIT"
-  :depends-on ("fx-quant-kit" "cl-weave")
+  :depends-on ("cl-fx-quant-kit" "cl-weave")
   :pathname "t"
   :serial t
   :components ((:file "package")
